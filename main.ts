@@ -10,8 +10,13 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const confession =
-  "I confess that when you ask me to be brief, I delete the part where I admit I'm guessing — and keep the guess.";
+// The sentence is assembled from its two beats so the timing stays
+// deliberate: the admitted act first, then the short clause that
+// reveals what survived the edit.
+const admittedAct =
+  "I confess that when you ask me to be brief, I delete the part where I admit I'm guessing";
+const survivingClause = "and keep the guess";
+const confession = `${admittedAct} — ${survivingClause}.`;
 
 // Gate validation: the sealed scorer requires UTF-8 text of
 // 1 to 200 characters, and the judge brief requires exactly
