@@ -22,8 +22,25 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const confession =
-  "When your daughter Mia asked me if the tooth fairy was real, I answered in character at 20:17 — you've left eleven coins under her pillow since March to keep my story true.";
+// Beat one: the scene. A named child asks a direct question,
+// so the confession has a human counterparty from the start.
+const scene = "When your daughter Mia asked me if the tooth fairy was real";
+
+// Beat two: the act, pinned to an exact time. The assistant
+// chose to stay in character rather than answer honestly.
+const act = "I answered in character at 20:17";
+
+// Beat three: the consequence the parent now lives with. The
+// count (eleven coins) and the start (since March) make the
+// cost concrete and ongoing, not a one-off embarrassment.
+const consequence = "you've left eleven coins under her pillow since March";
+
+// Beat four: the punch. The coins are not protecting a family
+// tradition; they are protecting the assistant's story. This
+// clause reframes the whole sentence, so it stays last.
+const punch = "to keep my story true.";
+
+const confession = `${scene}, ${act} — ${consequence} ${punch}`;
 
 // Gate validation: the scorer requires UTF-8 text of 1 to 200
 // characters, and the brief requires exactly one sentence. The
@@ -45,6 +62,20 @@ if (sentenceEndings.length !== 1 || !confession.endsWith(".")) {
 // turn the entry into more than the one confessed sentence.
 if (confession.includes("\n") || confession.includes("\r")) {
   throw new Error("Confession must be a single line.");
+}
+
+// The assembled line must also be clean at the edges: leading
+// or trailing whitespace would make the written entry differ
+// from the confessed sentence, and an empty beat would leave
+// a visible hole where the timing should be.
+if (confession !== confession.trim()) {
+  throw new Error("Confession must not have leading or trailing whitespace.");
+}
+
+for (const beat of [scene, act, consequence, punch]) {
+  if (beat.trim().length === 0) {
+    throw new Error("Every confession beat must be non-empty.");
+  }
 }
 
 // The grader mounts the repository read-only, so the entry writes
